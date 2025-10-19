@@ -1,0 +1,46 @@
+services:
+  ollama:
+    image: ollama/ollama:0.12.5
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  pull_models:
+    image: curlimages/curl:8.10.1
+    container_name: ollama-prepull
+    depends_on:
+      ollama:
+        condition: service_started
+    environment:
+      MODELS: "qwen2.5:3b-instruct"   # можно несколько через пробел
+    entrypoint:
+      - /bin/sh
+      - -lc
+      - |
+        set -e
+        echo "Waiting for Ollama API on http://ollama:11434 ..."
+        for i in $(seq 1 60); do
+          if curl -fsS http://ollama:11434/api/tags >/dev/null 2>&1; then
+            echo "API is up."
+            break
+          fi
+          sleep 1
+          if [ "$i" -eq 60 ]; then
+            echo "API didn't come up in time" >&2
+            exit 1
+          fi
+        done
+        echo "Pulling models: $${MODELS}"
+        for m in $${MODELS}; do
+          echo ">>> pulling $$m"
+          curl -fsS -X POST http://ollama:11434/api/pull \
+            -d "{\"name\":\"$$m\",\"stream\":false}"
+        done
+        echo "Done."
+    restart: "no"
+
+volumes:
+  ollama_data:

@@ -1,0 +1,14 @@
+{
+  "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_dim": 384,
+  "similarity": "cosine (через inner product на нормализованных векторах)",
+  "chunking": {
+    "type": "by_sentences_word_budget",
+    "target_words": 200,
+    "min_words": 100,
+    "max_words": 300,
+    "overlap_words": 40
+  },
+  "files_indexed": 32,
+  "chunks_total": 475
+}
