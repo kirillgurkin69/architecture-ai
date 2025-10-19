@@ -36,7 +36,7 @@ META_PATH = Path("metadata.jsonl")
 EMBED_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 DEFAULT_TOP_K = 5
-DEFAULT_MIN_SCORE = 0.2
+DEFAULT_MIN_SCORE = 0.1
 DEFAULT_MAX_CHARS_PER_CHUNK = 800
 
 DEFAULT_OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")

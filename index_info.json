@@ -9,6 +9,6 @@
     "max_words": 300,
     "overlap_words": 40
   },
-  "files_indexed": 8,
-  "chunks_total": 66
+  "files_indexed": 32,
+  "chunks_total": 475
 }
